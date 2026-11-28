@@ -1,0 +1,29 @@
+{
+  "landing": {
+    "nav": { "login": "Iniciar sesión", "register": "Crear cuenta" },
+    "hero": {
+      "title_pre": "Construye",
+      "title_highlight": "mejores hábitos",
+      "title_post": ", un día a la vez",
+      "subtitle": "Saturn Habit Tracker te ayuda a seguir tus hábitos diarios, semanales o personalizados, visualizar tu progreso y mantener la constancia a lo largo del tiempo."
+    },
+    "howItWorks": {
+      "title": "Cómo funciona",
+      "step1": "Registra los hábitos que quieres construir",
+      "step2": "Marca check-ins diarios a medida que cumples cada uno",
+      "step3": "Consulta gráficos y estadísticas de progreso",
+      "step4": "Recibe sugerencias inteligentes basadas en tus hábitos"
+    },
+    "cta": "Empezar ahora"
+  },
+  "login": {
+    "title_pre": "Inicia sesión en",
+    "emailLabel": "Correo electrónico",
+    "passwordLabel": "Contraseña",
+    "forgotPassword": "Olvidé mi contraseña",
+    "submit": "Iniciar sesión",
+    "noAccount": "¿No tienes una cuenta?",
+    "signUp": "Regístrate",
+    "genericError": "Correo electrónico o contraseña inválidos"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "landing": {
+    "nav": { "login": "Log in", "register": "Create account" },
+    "hero": {
+      "title_pre": "Build",
+      "title_highlight": "better habits",
+      "title_post": ", one day at a time",
+      "subtitle": "Saturn Habit Tracker helps you track your daily, weekly, or custom habits, visualize your progress, and stay consistent over time."
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "step1": "Create the habits you want to build",
+      "step2": "Check in daily as you complete each one",
+      "step3": "Track charts and progress statistics",
+      "step4": "Get smart suggestions based on your habits"
+    },
+    "cta": "Get started"
+  },
+  "login": {
+    "title_pre": "Log in to",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "forgotPassword": "Forgot my password",
+    "submit": "Log in",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "genericError": "Invalid email or password"
+  }
+}

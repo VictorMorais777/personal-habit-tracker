@@ -1,16 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-  ResponsiveContainer,
-} from "recharts";
+import {BarChart,Bar,XAxis,YAxis,Tooltip,CartesianGrid,ResponsiveContainer,} from "recharts";
 import api from "../services/api";
-import { todayLocal, addDays, formatShort } from "../services/date";
+import { todayLocal, addDays, formatShort, weekStart, isoWeekday } from "../services/date";
 
 const WEEKS = 8;
 const STRIP_DAYS = 30;

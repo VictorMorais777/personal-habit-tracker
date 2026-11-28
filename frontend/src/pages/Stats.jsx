@@ -7,7 +7,7 @@ import { todayLocal, addDays, formatShort, weekStart, isoWeekday } from "../serv
 const WEEKS = 8;
 const STRIP_DAYS = 30;
 
-function DayStrip({ dates, today }) {
+function DayStrip({ dates, today, scheduledDays }) {
   const done = new Set(dates);
   const days = Array.from({ length: STRIP_DAYS }, (_, i) =>
     addDays(today, -(STRIP_DAYS - 1 - i))
@@ -15,17 +15,23 @@ function DayStrip({ dates, today }) {
 
   return (
     <div className="flex flex-wrap gap-1 mt-3">
-      {days.map((day) => (
-        <div
-          key={day}
-          title={formatShort(day)}
-          className={`w-3.5 h-3.5 rounded-sm ${
-            done.has(day)
-              ? "bg-orange-500 shadow-[0_0_6px_rgba(249,115,22,0.6)]"
-              : "bg-zinc-800"
-          }`}
-        />
-      ))}
+      {days.map((day) => {
+        const isDone = done.has(day);
+        const isScheduled = !scheduledDays || scheduledDays.has(isoWeekday(day));
+        return (
+          <div
+            key={day}
+            title={formatShort(day)}
+            className={`w-3.5 h-3.5 rounded-sm ${
+              isDone
+                ? "bg-orange-500 shadow-[0_0_6px_rgba(249,115,22,0.6)]"
+                : isScheduled
+                ? "bg-zinc-800"
+                : "bg-zinc-900 opacity-40"
+            }`}
+          />
+        );
+      })}
     </div>
   );
 }
@@ -38,6 +44,22 @@ function SummaryCard({ label, value, detail }) {
       {detail && <p className="text-xs text-zinc-500 mt-1">{detail}</p>}
     </div>
   );
+}
+
+function streakLabel(habit) {
+  const unit = habit.frequencyType === "WEEKLY" ? "semana" : "dia";
+  return `${habit.currentStreak} ${unit}${habit.currentStreak === 1 ? "" : "s"}`;
+}
+
+function weeklyProgress(habit, today) {
+  const start = weekStart(today);
+  const count = habit.recentDates.filter((d) => d >= start && d <= today).length;
+  return { count, goal: habit.timesPerWeek || 1 };
+}
+
+function recordLabel(habit) {
+  const unit = habit.frequencyType === "WEEKLY" ? "semana" : "dia";
+  return `${habit.longestStreak} ${unit}${habit.longestStreak === 1 ? "" : "s"}`;
 }
 
 function Stats() {
@@ -156,14 +178,30 @@ function Stats() {
                   <div className="flex items-center justify-between gap-4">
                     <strong className="text-lg">{habit.name}</strong>
                     <div className="flex gap-4 text-sm whitespace-nowrap">
-                      <span className="text-orange-400">
-                        🔥 {habit.currentStreak} {habit.currentStreak === 1 ? "dia" : "dias"}
-                      </span>
-                      <span className="text-zinc-400">Recorde: {habit.longestStreak}</span>
+                      <span className="text-orange-400">🔥 {streakLabel(habit)}</span>
+                      <span className="text-zinc-400">Recorde: {recordLabel(habit)}</span>
                     </div>
                   </div>
-                  <DayStrip dates={habit.recentDates} today={today} />
+                 <DayStrip
+                   dates={habit.recentDates}
+                   today={today}
+                   scheduledDays={
+                     habit.frequencyType === "CUSTOM" && habit.weekDays?.length > 0
+                       ? new Set(habit.weekDays)
+                       : null
+                   }
+                 />
                   <p className="text-xs text-zinc-500 mt-2">Últimos {STRIP_DAYS} dias</p>
+
+                  {habit.frequencyType === "WEEKLY" && (() => {
+                    const { count, goal } = weeklyProgress(habit, today);
+                    return (
+                      <p className="text-xs text-zinc-400 mt-1">
+                        Esta semana: {count}/{goal}
+                      </p>
+                    );
+                  })()}
+
                 </li>
               ))}
             </ul>

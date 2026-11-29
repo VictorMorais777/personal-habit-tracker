@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";import { useTranslation } from "react-i18next";
 import api from "../services/api";
 import { saveAuth } from "../services/auth";
 
 function Login() {
+  const { t } = useTranslation();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ function Login() {
       saveAuth(response.data);
       navigate("/habits");
     } catch (err) {
-      setError(err.response?.data?.message || "Email ou senha inválidos");
+      setError(err.response?.data?.message || t("login.genericError"));
     }
   }
 
@@ -29,12 +30,12 @@ function Login() {
     <div className="glass flex items-center justify-center px-4">
       <div className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl p-8">
         <h1 className="text-2xl font-bold mb-6 text-center">
-          Entrar no <span className="text-orange-500">Saturn</span>
+          {t("login.title_pre")} <span className="text-orange-500">Saturn</span>
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm text-zinc-400 mb-1">Email</label>
+            <label className="block text-sm text-zinc-400 mb-1">{t("login.emailLabel")}</label>
             <input
               type="email"
               name="email"
@@ -45,7 +46,7 @@ function Login() {
             />
           </div>
           <div>
-            <label className="block text-sm text-zinc-400 mb-1">Senha</label>
+            <label className="block text-sm text-zinc-400 mb-1">{t("login.passwordLabel")}</label>
             <input
               type="password"
               name="password"
@@ -58,7 +59,7 @@ function Login() {
 
           <div className="text-right">
             <Link to="/forgot-password" className="text-sm text-orange-500 hover:underline">
-              Esqueci minha senha
+              {t("login.forgotPassword")}
             </Link>
           </div>
 
@@ -66,16 +67,16 @@ function Login() {
             type="submit"
             className="w-full py-2 bg-orange-500 hover:bg-orange-400 text-black rounded-lg font-semibold transition shadow-[0_0_20px_rgba(249,115,22,0.3)]"
           >
-            Entrar
+            {t("login.submit")}
           </button>
         </form>
 
         {error && <p className="text-red-400 text-sm mt-4 text-center">{error}</p>}
 
         <p className="text-sm text-zinc-400 mt-6 text-center">
-          Não tem conta?{" "}
+          {t("login.noAccount")}{" "}
           <Link to="/register" className="text-orange-500 hover:underline">
-            Cadastre-se
+            {t("login.signUp")}
           </Link>
         </p>
       </div>

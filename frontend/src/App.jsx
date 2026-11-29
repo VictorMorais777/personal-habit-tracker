@@ -12,11 +12,14 @@ import Stats from "./pages/Stats";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ThemeToggle from "./components/ThemeToggle";
 import Assistant from "./pages/Assistant";
+import ThemeToggle from "./components/ThemeToggle";
+import LanguageSwitcher from "./components/LanguageSwitcher";
 
 function App() {
   return (
     <BrowserRouter>
       <ThemeToggle />
+      <LanguageSwitcher />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />

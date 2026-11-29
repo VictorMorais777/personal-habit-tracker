@@ -1,0 +1,29 @@
+{
+  "landing": {
+    "nav": { "login": "Entrar", "register": "Criar conta" },
+    "hero": {
+      "title_pre": "Construa",
+      "title_highlight": "hábitos melhores",
+      "title_post": ", um dia de cada vez",
+      "subtitle": "O Saturn Habit Tracker ajuda você a acompanhar seus hábitos diários, semanais ou personalizados, visualizar seu progresso e manter a consistência ao longo do tempo."
+    },
+    "howItWorks": {
+      "title": "Como funciona",
+      "step1": "Cadastre os hábitos que quer construir",
+      "step2": "Marque check-ins diários conforme cumpre cada um",
+      "step3": "Acompanhe gráficos e estatísticas de progresso",
+      "step4": "Receba sugestões inteligentes baseadas nos seus hábitos"
+    },
+    "cta": "Começar agora"
+  },
+  "login": {
+    "title_pre": "Entrar no",
+    "emailLabel": "Email",
+    "passwordLabel": "Senha",
+    "forgotPassword": "Esqueci minha senha",
+    "submit": "Entrar",
+    "noAccount": "Não tem conta?",
+    "signUp": "Cadastre-se",
+    "genericError": "Email ou senha inválidos"
+  }
+}

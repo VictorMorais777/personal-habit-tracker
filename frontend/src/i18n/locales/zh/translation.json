@@ -1,0 +1,29 @@
+{
+  "landing": {
+    "nav": { "login": "登录", "register": "创建账户" },
+    "hero": {
+      "title_pre": "一天一点，养成",
+      "title_highlight": "更好的习惯",
+      "title_post": "",
+      "subtitle": "Saturn Habit Tracker 帮助你追踪每日、每周或自定义的习惯，查看进度并长期保持坚持。"
+    },
+    "howItWorks": {
+      "title": "使用方法",
+      "step1": "添加你想养成的习惯",
+      "step2": "完成后每天进行打卡",
+      "step3": "查看图表和进度统计",
+      "step4": "获取基于你习惯的智能建议"
+    },
+    "cta": "立即开始"
+  },
+  "login": {
+    "title_pre": "登录",
+    "emailLabel": "邮箱",
+    "passwordLabel": "密码",
+    "forgotPassword": "忘记密码",
+    "submit": "登录",
+    "noAccount": "还没有账户？",
+    "signUp": "注册",
+    "genericError": "邮箱或密码无效"
+  }
+}

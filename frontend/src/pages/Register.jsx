@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import api from "../services/api";
 import { saveAuth } from "../services/auth";
 
 function Register() {
+  const { t } = useTranslation();
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -17,7 +19,7 @@ function Register() {
     setError(null);
 
     if (form.password.length < 8) {
-      setError("A senha precisa ter pelo menos 8 caracteres.");
+      setError(t("common.passwordTooShort"));
       return;
     }
 
@@ -34,12 +36,12 @@ function Register() {
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl p-8">
         <h1 className="text-2xl font-bold mb-6 text-center">
-          Criar conta no <span className="text-orange-500">Saturn</span>
+          {t("register.title_pre")} <span className="text-orange-500">Saturn</span>{t("register.title_post")}
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm text-zinc-400 mb-1">Nome</label>
+            <label className="block text-sm text-zinc-400 mb-1">{t("register.nameLabel")}</label>
             <input
               name="name"
               value={form.name}
@@ -49,7 +51,7 @@ function Register() {
             />
           </div>
           <div>
-            <label className="block text-sm text-zinc-400 mb-1">Email</label>
+            <label className="block text-sm text-zinc-400 mb-1">{t("common.email")}</label>
             <input
               type="email"
               name="email"
@@ -60,7 +62,7 @@ function Register() {
             />
           </div>
           <div>
-            <label className="block text-sm text-zinc-400 mb-1">Senha</label>
+            <label className="block text-sm text-zinc-400 mb-1">{t("common.password")}</label>
             <input
               type="password"
               name="password"
@@ -71,23 +73,23 @@ function Register() {
               maxLength={72}
               className="w-full px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-700 focus:outline-none focus:border-orange-500 transition"
             />
-            <p className="text-xs text-zinc-500 mt-1">Mínimo de 8 caracteres.</p>
+            <p className="text-xs text-zinc-500 mt-1">{t("common.minPasswordHint")}</p>
           </div>
 
           <button
             type="submit"
             className="w-full py-2 bg-orange-500 hover:bg-orange-400 text-black rounded-lg font-semibold transition shadow-[0_0_20px_rgba(249,115,22,0.3)]"
           >
-            Cadastrar
+            {t("register.submit")}
           </button>
         </form>
 
         {error && <p className="text-red-400 text-sm mt-4 text-center">{error}</p>}
 
         <p className="text-sm text-zinc-400 mt-6 text-center">
-          Já tem conta?{" "}
+          {t("register.haveAccount")}{" "}
           <Link to="/login" className="text-orange-500 hover:underline">
-            Entrar
+            {t("common.logIn")}
           </Link>
         </p>
       </div>

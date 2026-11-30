@@ -1,4 +1,11 @@
 {
+  "common": {
+    "email": "Email",
+    "password": "Mot de passe",
+    "logIn": "Se connecter",
+    "minPasswordHint": "8 caractères minimum.",
+    "passwordTooShort": "Le mot de passe doit contenir au moins 8 caractères."
+  },
   "landing": {
     "nav": { "login": "Connexion", "register": "Créer un compte" },
     "hero": {
@@ -25,5 +32,37 @@
     "noAccount": "Pas encore de compte ?",
     "signUp": "Inscrivez-vous",
     "genericError": "Email ou mot de passe invalide"
+  },
+  "register": {
+    "title_pre": "Créer un compte sur",
+    "title_post": "",
+    "nameLabel": "Nom",
+    "submit": "S'inscrire",
+    "haveAccount": "Vous avez déjà un compte ?"
+  },
+  "forgotPassword": {
+    "title_pre": "Récupérer",
+    "title_highlight": "mot de passe",
+    "sentMessage": "Si cet email est enregistré, nous vous avons envoyé un lien pour réinitialiser votre mot de passe. Le lien est valable 30 minutes.",
+    "backToLogin": "Retour à la connexion",
+    "subtitle": "Entrez l'email de votre compte et nous vous enverrons un lien pour créer un nouveau mot de passe.",
+    "submit": "Envoyer le lien",
+    "sending": "Envoi...",
+    "rememberedPassword": "Vous avez retrouvé votre mot de passe ?",
+    "genericError": "Impossible d'envoyer la demande pour le moment. Réessayez dans quelques instants."
+  },
+  "resetPassword": {
+    "title_pre": "Nouveau",
+    "title_highlight": "mot de passe",
+    "invalidLink": "Lien invalide. Demandez un nouveau lien de récupération.",
+    "requestNewLink": "Demander un nouveau lien",
+    "successMessage": "Mot de passe réinitialisé avec succès !",
+    "newPasswordLabel": "Nouveau mot de passe",
+    "confirmPasswordLabel": "Confirmer le nouveau mot de passe",
+    "submit": "Réinitialiser le mot de passe",
+    "saving": "Enregistrement...",
+    "passwordsDontMatch": "Les mots de passe ne correspondent pas.",
+    "expiredOrInvalidLink": "Lien invalide ou expiré. Demandez-en un nouveau.",
+    "genericError": "Impossible de réinitialiser le mot de passe pour le moment. Réessayez."
   }
 }

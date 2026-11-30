@@ -1,4 +1,11 @@
 {
+  "common": {
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "logIn": "Iniciar sesión",
+    "minPasswordHint": "Mínimo 8 caracteres.",
+    "passwordTooShort": "La contraseña debe tener al menos 8 caracteres."
+  },
   "landing": {
     "nav": { "login": "Iniciar sesión", "register": "Crear cuenta" },
     "hero": {
@@ -25,5 +32,37 @@
     "noAccount": "¿No tienes una cuenta?",
     "signUp": "Regístrate",
     "genericError": "Correo electrónico o contraseña inválidos"
+  },
+  "register": {
+    "title_pre": "Crea tu cuenta en",
+    "title_post": "",
+    "nameLabel": "Nombre",
+    "submit": "Registrarse",
+    "haveAccount": "¿Ya tienes una cuenta?"
+  },
+  "forgotPassword": {
+    "title_pre": "Recuperar",
+    "title_highlight": "contraseña",
+    "sentMessage": "Si ese correo está registrado, te enviamos un enlace para restablecer la contraseña. El enlace es válido por 30 minutos.",
+    "backToLogin": "Volver al inicio de sesión",
+    "subtitle": "Ingresa el correo de tu cuenta y te enviaremos un enlace para crear una nueva contraseña.",
+    "submit": "Enviar enlace",
+    "sending": "Enviando...",
+    "rememberedPassword": "¿Recordaste tu contraseña?",
+    "genericError": "No se pudo enviar la solicitud en este momento. Inténtalo de nuevo en unos instantes."
+  },
+  "resetPassword": {
+    "title_pre": "Nueva",
+    "title_highlight": "contraseña",
+    "invalidLink": "Enlace inválido. Solicita un nuevo enlace de recuperación.",
+    "requestNewLink": "Solicitar nuevo enlace",
+    "successMessage": "¡Contraseña restablecida con éxito!",
+    "newPasswordLabel": "Nueva contraseña",
+    "confirmPasswordLabel": "Confirmar nueva contraseña",
+    "submit": "Restablecer contraseña",
+    "saving": "Guardando...",
+    "passwordsDontMatch": "Las contraseñas no coinciden.",
+    "expiredOrInvalidLink": "Enlace inválido o expirado. Solicita uno nuevo.",
+    "genericError": "No se pudo restablecer la contraseña en este momento. Inténtalo de nuevo."
   }
 }

@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import api from "../services/api";
 
 function ResetPassword() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token");
 
@@ -17,11 +19,11 @@ function ResetPassword() {
     setError(null);
 
     if (password.length < 8) {
-      setError("A senha precisa ter pelo menos 8 caracteres.");
+      setError(t("common.passwordTooShort"));
       return;
     }
     if (password !== confirm) {
-      setError("As senhas não coincidem.");
+      setError(t("resetPassword.passwordsDontMatch"));
       return;
     }
 
@@ -32,11 +34,11 @@ function ResetPassword() {
     } catch (err) {
       const status = err.response?.status;
       if (status === 400) {
-        setError("Link inválido ou expirado. Peça um novo link.");
+        setError(t("resetPassword.expiredOrInvalidLink"));
       } else if (status === 422) {
-        setError("A senha precisa ter pelo menos 8 caracteres.");
+        setError(t("common.passwordTooShort"));
       } else {
-        setError("Não foi possível redefinir a senha agora. Tente novamente.");
+        setError(t("resetPassword.genericError"));
       }
     } finally {
       setLoading(false);
@@ -50,31 +52,31 @@ function ResetPassword() {
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl p-8">
         <h1 className="text-2xl font-bold mb-6 text-center">
-          Nova <span className="text-orange-500">senha</span>
+          {t("resetPassword.title_pre")} <span className="text-orange-500">{t("resetPassword.title_highlight")}</span>
         </h1>
 
         {!token ? (
           <div className="text-center">
-            <p className="text-zinc-300">Link inválido. Peça um novo link de recuperação.</p>
+            <p className="text-zinc-300">{t("resetPassword.invalidLink")}</p>
             <Link to="/forgot-password" className="inline-block mt-6 text-orange-500 hover:underline">
-              Pedir novo link
+              {t("resetPassword.requestNewLink")}
             </Link>
           </div>
         ) : done ? (
           <div className="text-center">
-            <p className="text-emerald-400">Senha redefinida com sucesso!</p>
+            <p className="text-emerald-400">{t("resetPassword.successMessage")}</p>
             <Link
               to="/login"
               className="inline-block mt-6 px-6 py-2 bg-orange-500 hover:bg-orange-400 text-black rounded-lg font-semibold transition"
             >
-              Entrar
+              {t("common.logIn")}
             </Link>
           </div>
         ) : (
           <>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm text-zinc-400 mb-1">Nova senha</label>
+                <label className="block text-sm text-zinc-400 mb-1">{t("resetPassword.newPasswordLabel")}</label>
                 <input
                   type="password"
                   value={password}
@@ -83,10 +85,10 @@ function ResetPassword() {
                   minLength={8}
                   className={inputClass}
                 />
-                <p className="text-xs text-zinc-500 mt-1">Mínimo de 8 caracteres.</p>
+                <p className="text-xs text-zinc-500 mt-1">{t("common.minPasswordHint")}</p>
               </div>
               <div>
-                <label className="block text-sm text-zinc-400 mb-1">Confirmar nova senha</label>
+                <label className="block text-sm text-zinc-400 mb-1">{t("resetPassword.confirmPasswordLabel")}</label>
                 <input
                   type="password"
                   value={confirm}
@@ -101,7 +103,7 @@ function ResetPassword() {
                 disabled={loading}
                 className="w-full py-2 bg-orange-500 hover:bg-orange-400 disabled:opacity-60 text-black rounded-lg font-semibold transition shadow-[0_0_20px_rgba(249,115,22,0.3)]"
               >
-                {loading ? "Salvando..." : "Redefinir senha"}
+                {loading ? t("resetPassword.saving") : t("resetPassword.submit")}
               </button>
             </form>
 

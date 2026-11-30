@@ -11,9 +11,8 @@ import FriendHabits from "./pages/FriendHabits";
 import Stats from "./pages/Stats";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ThemeToggle from "./components/ThemeToggle";
-import Assistant from "./pages/Assistant";
-import ThemeToggle from "./components/ThemeToggle";
 import LanguageSwitcher from "./components/LanguageSwitcher";
+import Assistant from "./pages/Assistant";
 
 function App() {
   return (

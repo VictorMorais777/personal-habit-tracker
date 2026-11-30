@@ -1,4 +1,11 @@
 {
+  "common": {
+    "email": "邮箱",
+    "password": "密码",
+    "logIn": "登录",
+    "minPasswordHint": "至少8个字符。",
+    "passwordTooShort": "密码至少需要8个字符。"
+  },
   "landing": {
     "nav": { "login": "登录", "register": "创建账户" },
     "hero": {
@@ -25,5 +32,37 @@
     "noAccount": "还没有账户？",
     "signUp": "注册",
     "genericError": "邮箱或密码无效"
+  },
+  "register": {
+    "title_pre": "在",
+    "title_post": " 上创建账户",
+    "nameLabel": "姓名",
+    "submit": "注册",
+    "haveAccount": "已经有账户了？"
+  },
+  "forgotPassword": {
+    "title_pre": "找回",
+    "title_highlight": "密码",
+    "sentMessage": "如果该邮箱已注册，我们已发送一个重置密码的链接。该链接有效期为30分钟。",
+    "backToLogin": "返回登录",
+    "subtitle": "输入你账户的邮箱，我们会发送一个创建新密码的链接给你。",
+    "submit": "发送链接",
+    "sending": "发送中...",
+    "rememberedPassword": "想起密码了？",
+    "genericError": "暂时无法发送请求，请稍后再试。"
+  },
+  "resetPassword": {
+    "title_pre": "新",
+    "title_highlight": "密码",
+    "invalidLink": "链接无效，请申请新的找回链接。",
+    "requestNewLink": "申请新链接",
+    "successMessage": "密码重置成功！",
+    "newPasswordLabel": "新密码",
+    "confirmPasswordLabel": "确认新密码",
+    "submit": "重置密码",
+    "saving": "保存中...",
+    "passwordsDontMatch": "两次输入的密码不一致。",
+    "expiredOrInvalidLink": "链接无效或已过期，请申请新的链接。",
+    "genericError": "暂时无法重置密码，请稍后再试。"
   }
 }

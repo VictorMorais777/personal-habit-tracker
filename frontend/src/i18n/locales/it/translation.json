@@ -1,4 +1,11 @@
 {
+  "common": {
+    "email": "Email",
+    "password": "Password",
+    "logIn": "Accedi",
+    "minPasswordHint": "Minimo 8 caratteri.",
+    "passwordTooShort": "La password deve contenere almeno 8 caratteri."
+  },
   "landing": {
     "nav": { "login": "Accedi", "register": "Crea account" },
     "hero": {
@@ -25,5 +32,37 @@
     "noAccount": "Non hai un account?",
     "signUp": "Registrati",
     "genericError": "Email o password non validi"
+  },
+  "register": {
+    "title_pre": "Crea un account su",
+    "title_post": "",
+    "nameLabel": "Nome",
+    "submit": "Registrati",
+    "haveAccount": "Hai già un account?"
+  },
+  "forgotPassword": {
+    "title_pre": "Recupera",
+    "title_highlight": "password",
+    "sentMessage": "Se questa email è registrata, ti abbiamo inviato un link per reimpostare la password. Il link è valido per 30 minuti.",
+    "backToLogin": "Torna al login",
+    "subtitle": "Inserisci l'email del tuo account e ti invieremo un link per creare una nuova password.",
+    "submit": "Invia link",
+    "sending": "Invio in corso...",
+    "rememberedPassword": "Hai ricordato la password?",
+    "genericError": "Non è stato possibile inviare la richiesta in questo momento. Riprova tra poco."
+  },
+  "resetPassword": {
+    "title_pre": "Nuova",
+    "title_highlight": "password",
+    "invalidLink": "Link non valido. Richiedi un nuovo link di recupero.",
+    "requestNewLink": "Richiedi nuovo link",
+    "successMessage": "Password reimpostata con successo!",
+    "newPasswordLabel": "Nuova password",
+    "confirmPasswordLabel": "Conferma nuova password",
+    "submit": "Reimposta password",
+    "saving": "Salvataggio...",
+    "passwordsDontMatch": "Le password non coincidono.",
+    "expiredOrInvalidLink": "Link non valido o scaduto. Richiedine uno nuovo.",
+    "genericError": "Non è stato possibile reimpostare la password in questo momento. Riprova."
   }
 }

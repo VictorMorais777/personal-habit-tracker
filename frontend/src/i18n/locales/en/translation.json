@@ -1,4 +1,11 @@
 {
+  "common": {
+    "email": "Email",
+    "password": "Password",
+    "logIn": "Log in",
+    "minPasswordHint": "At least 8 characters.",
+    "passwordTooShort": "Password must be at least 8 characters long."
+  },
   "landing": {
     "nav": { "login": "Log in", "register": "Create account" },
     "hero": {
@@ -25,5 +32,37 @@
     "noAccount": "Don't have an account?",
     "signUp": "Sign up",
     "genericError": "Invalid email or password"
+  },
+  "register": {
+    "title_pre": "Create account on",
+    "title_post": "",
+    "nameLabel": "Name",
+    "submit": "Sign up",
+    "haveAccount": "Already have an account?"
+  },
+  "forgotPassword": {
+    "title_pre": "Recover",
+    "title_highlight": "password",
+    "sentMessage": "If this email is registered, we've sent a link to reset your password. The link is valid for 30 minutes.",
+    "backToLogin": "Back to login",
+    "subtitle": "Enter your account email and we'll send you a link to create a new password.",
+    "submit": "Send link",
+    "sending": "Sending...",
+    "rememberedPassword": "Remembered your password?",
+    "genericError": "We couldn't send the request right now. Please try again shortly."
+  },
+  "resetPassword": {
+    "title_pre": "New",
+    "title_highlight": "password",
+    "invalidLink": "Invalid link. Please request a new recovery link.",
+    "requestNewLink": "Request new link",
+    "successMessage": "Password reset successfully!",
+    "newPasswordLabel": "New password",
+    "confirmPasswordLabel": "Confirm new password",
+    "submit": "Reset password",
+    "saving": "Saving...",
+    "passwordsDontMatch": "Passwords don't match.",
+    "expiredOrInvalidLink": "Invalid or expired link. Please request a new one.",
+    "genericError": "We couldn't reset your password right now. Please try again."
   }
 }

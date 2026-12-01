@@ -1,3 +1,7 @@
+import i18n from "../i18n";
+
+export const DAYS = [1, 2, 3, 4, 5, 6, 7];
+
 export const DAY_LABELS = [
   { value: 1, label: "Seg" },
   { value: 2, label: "Ter" },
@@ -19,7 +23,7 @@ export const emptyHabitForm = {
 
 export function goalError(form) {
   if (form.frequencyType === "CUSTOM" && form.weekDays.length === 0) {
-    return "Escolha pelo menos um dia da semana.";
+    return i18n.t("habits.goal.chooseAtLeastOneDay");
   }
   return null;
 }
@@ -37,22 +41,14 @@ export function buildPayload(form) {
 
 export function describeGoal(habit) {
   if (habit.frequencyType === "WEEKLY") {
-    return `${habit.timesPerWeek || 1}x por semana`;
+    return i18n.t("habits.goal.timesPerWeek", { count: habit.timesPerWeek || 1 });
   }
   if (habit.frequencyType === "CUSTOM") {
     const names = [...(habit.weekDays || [])]
       .sort((a, b) => a - b)
-      .map((day) => DAY_LABELS.find((item) => item.value === day)?.label)
+      .map((day) => i18n.t(`common.days.short.${day}`))
       .filter(Boolean);
-    return names.length > 0 ? names.join(" · ") : "Dias específicos";
+    return names.length > 0 ? names.join(" · ") : i18n.t("habits.goal.customDays");
   }
-  return "Todos os dias";
-}
-
-export function streakLabel(frequencyType, count) {
-  const unit =
-    frequencyType === "WEEKLY"
-      ? count === 1 ? "semana" : "semanas"
-      : count === 1 ? "dia" : "dias";
-  return `${count} ${unit}`;
+  return i18n.t("habits.goal.daily");
 }

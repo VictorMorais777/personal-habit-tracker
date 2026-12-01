@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import api from "../services/api";
 import { getUserId, logout } from "../services/auth";
 import { todayLocal } from "../services/date";
@@ -7,6 +8,7 @@ import { describeGoal, buildPayload, emptyHabitForm, goalError } from "../servic
 import FrequencyFields from "../components/FrequencyFields";
 
 function Habits() {
+  const { t } = useTranslation();
   const userId = getUserId();
   const navigate = useNavigate();
   const [habits, setHabits] = useState([]);
@@ -126,7 +128,7 @@ function Habits() {
   }
 
   async function handleDelete(habitId) {
-    if (!window.confirm("Excluir este hábito e todo o histórico dele? Essa ação não pode ser desfeita.")) {
+    if (!window.confirm(t("habits.item.deleteConfirm"))) {
       return;
     }
     try {
@@ -162,35 +164,35 @@ function Habits() {
         <header className="glass-bar sticky top-4 z-40 flex items-center justify-between gap-2 px-4 py-3 mb-8">
           <div className="flex gap-2">
             <button onClick={() => navigate("/profile")} className={navButtonClass}>
-              Meu Perfil
+              {t("habits.nav.profile")}
             </button>
             <button onClick={() => navigate("/friends")} className={navButtonClass}>
-              Amigos
+              {t("habits.nav.friends")}
             </button>
             <button onClick={() => navigate("/stats")} className={navButtonClass}>
-              Progresso
+              {t("habits.nav.progress")}
             </button>
             <button onClick={() => navigate("/assistant")} className={navButtonClass}>
-              Assistente
+              {t("habits.nav.assistant")}
             </button>
           </div>
           <h1 className="text-3xl font-bold">
-            🪐 Meus <span className="text-orange-500">Hábitos</span>
+            🪐 {t("habits.title_pre")} <span className="text-orange-500">{t("habits.title_highlight")}</span>
           </h1>
           <button onClick={handleLogout} className={navButtonClass}>
-            Sair
+            {t("habits.nav.logout")}
           </button>
         </header>
 
         <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 mb-8">
-          <h2 className="text-lg font-semibold mb-4">Criar novo hábito</h2>
+          <h2 className="text-lg font-semibold mb-4">{t("habits.create.title")}</h2>
           <form onSubmit={handleCreateHabit} className="grid gap-4 md:grid-cols-2">
             <div>
-              <label className="block text-sm text-zinc-400 mb-1">Nome</label>
+              <label className="block text-sm text-zinc-400 mb-1">{t("habits.create.nameLabel")}</label>
               <input name="name" value={form.name} onChange={handleFormChange} required className={inputClass} />
             </div>
             <div>
-              <label className="block text-sm text-zinc-400 mb-1">Descrição</label>
+              <label className="block text-sm text-zinc-400 mb-1">{t("habits.create.descriptionLabel")}</label>
               <input name="description" value={form.description} onChange={handleFormChange} className={inputClass} />
             </div>
 
@@ -205,7 +207,7 @@ function Habits() {
                 className="w-4 h-4 accent-orange-500"
               />
               <label htmlFor="isPublic" className="text-sm text-zinc-400">
-                Tornar esse hábito público
+                {t("habits.create.publicCheckbox")}
               </label>
             </div>
 
@@ -214,7 +216,7 @@ function Habits() {
                 type="submit"
                 className="w-full py-2 bg-orange-500 hover:bg-orange-400 text-black rounded-lg font-semibold transition shadow-[0_0_20px_rgba(249,115,22,0.3)]"
               >
-                Criar hábito
+                {t("habits.create.submit")}
               </button>
             </div>
           </form>
@@ -222,9 +224,9 @@ function Habits() {
 
         {error && <p className="text-red-400 text-sm mb-4">{error}</p>}
 
-        <h2 className="text-lg font-semibold mb-4">Lista de hábitos</h2>
+        <h2 className="text-lg font-semibold mb-4">{t("habits.list.title")}</h2>
         {habits.length === 0 && (
-          <p className="text-zinc-400">Nenhum hábito cadastrado ainda.</p>
+          <p className="text-zinc-400">{t("habits.list.empty")}</p>
         )}
 
         <ul className="space-y-3">
@@ -236,11 +238,11 @@ function Habits() {
               {editingId === habit.id ? (
                 <form onSubmit={handleUpdateHabit} className="grid gap-3 md:grid-cols-2">
                   <div>
-                    <label className="block text-sm text-zinc-400 mb-1">Nome</label>
+                    <label className="block text-sm text-zinc-400 mb-1">{t("habits.create.nameLabel")}</label>
                     <input name="name" value={editForm.name} onChange={handleEditChange} required className={inputClass} />
                   </div>
                   <div>
-                    <label className="block text-sm text-zinc-400 mb-1">Descrição</label>
+                    <label className="block text-sm text-zinc-400 mb-1">{t("habits.create.descriptionLabel")}</label>
                     <input name="description" value={editForm.description} onChange={handleEditChange} className={inputClass} />
                   </div>
 
@@ -255,7 +257,7 @@ function Habits() {
                       className="w-4 h-4 accent-orange-500"
                     />
                     <label htmlFor={`edit-public-${habit.id}`} className="text-sm text-zinc-400">
-                      Hábito público
+                      {t("habits.item.publicCheckbox")}
                     </label>
                   </div>
                   <div className="flex gap-3 md:col-span-2">
@@ -263,14 +265,14 @@ function Habits() {
                       type="submit"
                       className="flex-1 py-2 bg-orange-500 hover:bg-orange-400 text-black rounded-lg font-semibold transition"
                     >
-                      Salvar
+                      {t("habits.item.save")}
                     </button>
                     <button
                       type="button"
                       onClick={cancelEdit}
                       className="flex-1 py-2 glass rounded-lg transition"
                     >
-                      Cancelar
+                      {t("habits.item.cancel")}
                     </button>
                   </div>
                 </form>
@@ -289,7 +291,7 @@ function Habits() {
                             : "bg-zinc-900 text-zinc-400 border-zinc-700"
                         }`}
                       >
-                        {habit.isPublic ? "Público" : "Privado"}
+                        {habit.isPublic ? t("habits.item.public") : t("habits.item.private")}
                       </span>
                     </div>
                     {habit.description && (
@@ -307,20 +309,20 @@ function Habits() {
                           : "bg-orange-500 hover:bg-orange-400 text-black shadow-[0_0_15px_rgba(249,115,22,0.25)]"
                       }`}
                     >
-                      {checkedToday[habit.id] ? "✅ Feito hoje" : "Marcar como feito"}
+                      {checkedToday[habit.id] ? t("habits.item.doneToday") : t("habits.item.checkIn")}
                     </button>
                     <div className="flex gap-3 text-xs">
                       <button
                         onClick={() => startEdit(habit)}
                         className="text-zinc-400 hover:text-orange-400 transition"
                       >
-                        Editar
+                        {t("habits.item.edit")}
                       </button>
                       <button
                         onClick={() => handleDelete(habit.id)}
                         className="text-zinc-400 hover:text-red-400 transition"
                       >
-                        Excluir
+                        {t("habits.item.delete")}
                       </button>
                     </div>
                   </div>

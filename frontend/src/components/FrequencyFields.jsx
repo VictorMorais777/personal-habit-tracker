@@ -1,6 +1,9 @@
-import { DAY_LABELS } from "../services/goal";
+import { useTranslation } from "react-i18next";
+import { DAYS } from "../services/goal";
 
 function FrequencyFields({ goal, onChange, inputClass }) {
+  const { t } = useTranslation();
+
   function toggleDay(day) {
     const next = goal.weekDays.includes(day)
       ? goal.weekDays.filter((d) => d !== day)
@@ -11,21 +14,21 @@ function FrequencyFields({ goal, onChange, inputClass }) {
   return (
     <>
       <div>
-        <label className="block text-sm text-zinc-400 mb-1">Frequência</label>
+        <label className="block text-sm text-zinc-400 mb-1">{t("habits.goal.frequencyLabel")}</label>
         <select
           value={goal.frequencyType}
           onChange={(e) => onChange({ frequencyType: e.target.value })}
           className={inputClass}
         >
-          <option value="DAILY">Todos os dias</option>
-          <option value="WEEKLY">Algumas vezes por semana</option>
-          <option value="CUSTOM">Dias específicos</option>
+          <option value="DAILY">{t("habits.goal.frequencyDaily")}</option>
+          <option value="WEEKLY">{t("habits.goal.frequencyWeekly")}</option>
+          <option value="CUSTOM">{t("habits.goal.frequencyCustom")}</option>
         </select>
       </div>
 
       {goal.frequencyType === "WEEKLY" && (
         <div>
-          <label className="block text-sm text-zinc-400 mb-1">Quantas vezes por semana?</label>
+          <label className="block text-sm text-zinc-400 mb-1">{t("habits.goal.timesPerWeekLabel")}</label>
           <select
             value={goal.timesPerWeek}
             onChange={(e) => onChange({ timesPerWeek: Number(e.target.value) })}
@@ -33,7 +36,7 @@ function FrequencyFields({ goal, onChange, inputClass }) {
           >
             {[1, 2, 3, 4, 5, 6, 7].map((n) => (
               <option key={n} value={n}>
-                {n}x por semana
+                {t("habits.goal.timesPerWeek", { count: n })}
               </option>
             ))}
           </select>
@@ -42,9 +45,9 @@ function FrequencyFields({ goal, onChange, inputClass }) {
 
       {goal.frequencyType === "CUSTOM" && (
         <div className="md:col-span-2">
-          <label className="block text-sm text-zinc-400 mb-2">Quais dias?</label>
+          <label className="block text-sm text-zinc-400 mb-2">{t("habits.goal.whichDaysLabel")}</label>
           <div className="flex flex-wrap gap-2">
-            {DAY_LABELS.map(({ value, label }) => {
+            {DAYS.map((value) => {
               const selected = goal.weekDays.includes(value);
               return (
                 <button
@@ -57,7 +60,7 @@ function FrequencyFields({ goal, onChange, inputClass }) {
                       : "bg-zinc-900 text-zinc-300 border-zinc-700 hover:border-zinc-500"
                   }`}
                 >
-                  {label}
+                  {t(`common.days.short.${value}`)}
                 </button>
               );
             })}

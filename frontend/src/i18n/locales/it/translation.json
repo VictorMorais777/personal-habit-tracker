@@ -4,7 +4,8 @@
     "password": "Password",
     "logIn": "Accedi",
     "minPasswordHint": "Minimo 8 caratteri.",
-    "passwordTooShort": "La password deve contenere almeno 8 caratteri."
+    "passwordTooShort": "La password deve contenere almeno 8 caratteri.",
+    "days": { "short": { "1": "Lun", "2": "Mar", "3": "Mer", "4": "Gio", "5": "Ven", "6": "Sab", "7": "Dom" } }
   },
   "landing": {
     "nav": { "login": "Accedi", "register": "Crea account" },
@@ -64,5 +65,15 @@
     "passwordsDontMatch": "Le password non coincidono.",
     "expiredOrInvalidLink": "Link non valido o scaduto. Richiedine uno nuovo.",
     "genericError": "Non è stato possibile reimpostare la password in questo momento. Riprova."
+  },
+
+  "habits": {
+    "nav": { "profile": "Il mio profilo", "friends": "Amici", "progress": "Progressi", "assistant": "Assistente", "logout": "Esci" },
+    "title_pre": "I miei",
+    "title_highlight": "Abitudini",
+    "create": { "title": "Crea nuova abitudine", "nameLabel": "Nome", "descriptionLabel": "Descrizione", "publicCheckbox": "Rendi pubblica questa abitudine", "submit": "Crea abitudine" },
+    "list": { "title": "Elenco abitudini", "empty": "Nessuna abitudine creata ancora." },
+    "item": { "public": "Pubblica", "private": "Privata", "checkIn": "Segna come fatto", "doneToday": "✅ Fatto oggi", "edit": "Modifica", "delete": "Elimina", "save": "Salva", "cancel": "Annulla", "publicCheckbox": "Abitudine pubblica", "deleteConfirm": "Eliminare questa abitudine e tutta la sua cronologia? Questa azione non può essere annullata." },
+    "goal": { "frequencyLabel": "Frequenza", "frequencyDaily": "Tutti i giorni", "frequencyWeekly": "Alcune volte a settimana", "frequencyCustom": "Giorni specifici", "timesPerWeekLabel": "Quante volte a settimana?", "timesPerWeek": "{{count}}x a settimana", "whichDaysLabel": "Quali giorni?", "chooseAtLeastOneDay": "Scegli almeno un giorno della settimana.", "customDays": "Giorni specifici", "daily": "Tutti i giorni" }
   }
 }

@@ -4,7 +4,8 @@
     "password": "Mot de passe",
     "logIn": "Se connecter",
     "minPasswordHint": "8 caractères minimum.",
-    "passwordTooShort": "Le mot de passe doit contenir au moins 8 caractères."
+    "passwordTooShort": "Le mot de passe doit contenir au moins 8 caractères.",
+    "days": { "short": { "1": "Lun", "2": "Mar", "3": "Mer", "4": "Jeu", "5": "Ven", "6": "Sam", "7": "Dim" } }
   },
   "landing": {
     "nav": { "login": "Connexion", "register": "Créer un compte" },
@@ -64,5 +65,15 @@
     "passwordsDontMatch": "Les mots de passe ne correspondent pas.",
     "expiredOrInvalidLink": "Lien invalide ou expiré. Demandez-en un nouveau.",
     "genericError": "Impossible de réinitialiser le mot de passe pour le moment. Réessayez."
+  },
+
+  "habits": {
+    "nav": { "profile": "Mon profil", "friends": "Amis", "progress": "Progression", "assistant": "Assistant", "logout": "Déconnexion" },
+    "title_pre": "Mes",
+    "title_highlight": "habitudes",
+    "create": { "title": "Créer une nouvelle habitude", "nameLabel": "Nom", "descriptionLabel": "Description", "publicCheckbox": "Rendre cette habitude publique", "submit": "Créer l'habitude" },
+    "list": { "title": "Liste des habitudes", "empty": "Aucune habitude créée pour le moment." },
+    "item": { "public": "Publique", "private": "Privée", "checkIn": "Marquer comme fait", "doneToday": "✅ Fait aujourd'hui", "edit": "Modifier", "delete": "Supprimer", "save": "Enregistrer", "cancel": "Annuler", "publicCheckbox": "Habitude publique", "deleteConfirm": "Supprimer cette habitude et tout son historique ? Cette action est irréversible." },
+    "goal": { "frequencyLabel": "Fréquence", "frequencyDaily": "Tous les jours", "frequencyWeekly": "Quelques fois par semaine", "frequencyCustom": "Jours spécifiques", "timesPerWeekLabel": "Combien de fois par semaine ?", "timesPerWeek": "{{count}}x par semaine", "whichDaysLabel": "Quels jours ?", "chooseAtLeastOneDay": "Choisissez au moins un jour de la semaine.", "customDays": "Jours spécifiques", "daily": "Tous les jours" }
   }
 }

@@ -4,7 +4,8 @@
     "password": "密码",
     "logIn": "登录",
     "minPasswordHint": "至少8个字符。",
-    "passwordTooShort": "密码至少需要8个字符。"
+    "passwordTooShort": "密码至少需要8个字符。",
+    "days": { "short": { "1": "周一", "2": "周二", "3": "周三", "4": "周四", "5": "周五", "6": "周六", "7": "周日" } }
   },
   "landing": {
     "nav": { "login": "登录", "register": "创建账户" },
@@ -64,5 +65,15 @@
     "passwordsDontMatch": "两次输入的密码不一致。",
     "expiredOrInvalidLink": "链接无效或已过期，请申请新的链接。",
     "genericError": "暂时无法重置密码，请稍后再试。"
+  },
+
+  "habits": {
+    "nav": { "profile": "我的资料", "friends": "好友", "progress": "进度", "assistant": "助手", "logout": "退出登录" },
+    "title_pre": "我的",
+    "title_highlight": "习惯",
+    "create": { "title": "创建新习惯", "nameLabel": "名称", "descriptionLabel": "描述", "publicCheckbox": "将此习惯设为公开", "submit": "创建习惯" },
+    "list": { "title": "习惯列表", "empty": "还没有创建任何习惯。" },
+    "item": { "public": "公开", "private": "私密", "checkIn": "标记为已完成", "doneToday": "✅ 今天已完成", "edit": "编辑", "delete": "删除", "save": "保存", "cancel": "取消", "publicCheckbox": "公开习惯", "deleteConfirm": "删除此习惯及其全部记录？此操作无法撤销。" },
+    "goal": { "frequencyLabel": "频率", "frequencyDaily": "每天", "frequencyWeekly": "每周若干次", "frequencyCustom": "指定日期", "timesPerWeekLabel": "每周几次？", "timesPerWeek": "每周{{count}}次", "whichDaysLabel": "哪几天？", "chooseAtLeastOneDay": "请至少选择一天。", "customDays": "指定日期", "daily": "每天" }
   }
 }

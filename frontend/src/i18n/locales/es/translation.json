@@ -4,7 +4,8 @@
     "password": "Contraseña",
     "logIn": "Iniciar sesión",
     "minPasswordHint": "Mínimo 8 caracteres.",
-    "passwordTooShort": "La contraseña debe tener al menos 8 caracteres."
+    "passwordTooShort": "La contraseña debe tener al menos 8 caracteres.",
+    "days": { "short": { "1": "Lun", "2": "Mar", "3": "Mié", "4": "Jue", "5": "Vie", "6": "Sáb", "7": "Dom" } }
   },
   "landing": {
     "nav": { "login": "Iniciar sesión", "register": "Crear cuenta" },
@@ -64,5 +65,15 @@
     "passwordsDontMatch": "Las contraseñas no coinciden.",
     "expiredOrInvalidLink": "Enlace inválido o expirado. Solicita uno nuevo.",
     "genericError": "No se pudo restablecer la contraseña en este momento. Inténtalo de nuevo."
+  },
+
+  "habits": {
+    "nav": { "profile": "Mi Perfil", "friends": "Amigos", "progress": "Progreso", "assistant": "Asistente", "logout": "Salir" },
+    "title_pre": "Mis",
+    "title_highlight": "Hábitos",
+    "create": { "title": "Crear nuevo hábito", "nameLabel": "Nombre", "descriptionLabel": "Descripción", "publicCheckbox": "Hacer este hábito público", "submit": "Crear hábito" },
+    "list": { "title": "Lista de hábitos", "empty": "Aún no hay hábitos creados." },
+    "item": { "public": "Público", "private": "Privado", "checkIn": "Marcar como hecho", "doneToday": "✅ Hecho hoy", "edit": "Editar", "delete": "Eliminar", "save": "Guardar", "cancel": "Cancelar", "publicCheckbox": "Hábito público", "deleteConfirm": "¿Eliminar este hábito y todo su historial? Esta acción no se puede deshacer." },
+    "goal": { "frequencyLabel": "Frecuencia", "frequencyDaily": "Todos los días", "frequencyWeekly": "Algunas veces por semana", "frequencyCustom": "Días específicos", "timesPerWeekLabel": "¿Cuántas veces por semana?", "timesPerWeek": "{{count}}x por semana", "whichDaysLabel": "¿Qué días?", "chooseAtLeastOneDay": "Elige al menos un día de la semana.", "customDays": "Días específicos", "daily": "Todos los días" }
   }
 }

@@ -4,7 +4,8 @@
     "password": "Password",
     "logIn": "Log in",
     "minPasswordHint": "At least 8 characters.",
-    "passwordTooShort": "Password must be at least 8 characters long."
+    "passwordTooShort": "Password must be at least 8 characters long.",
+    "days": { "short": { "1": "Mon", "2": "Tue", "3": "Wed", "4": "Thu", "5": "Fri", "6": "Sat", "7": "Sun" } }
   },
   "landing": {
     "nav": { "login": "Log in", "register": "Create account" },
@@ -64,5 +65,15 @@
     "passwordsDontMatch": "Passwords don't match.",
     "expiredOrInvalidLink": "Invalid or expired link. Please request a new one.",
     "genericError": "We couldn't reset your password right now. Please try again."
+  },
+
+  "habits": {
+    "nav": { "profile": "My Profile", "friends": "Friends", "progress": "Progress", "assistant": "Assistant", "logout": "Log out" },
+    "title_pre": "My",
+    "title_highlight": "Habits",
+    "create": { "title": "Create new habit", "nameLabel": "Name", "descriptionLabel": "Description", "publicCheckbox": "Make this habit public", "submit": "Create habit" },
+    "list": { "title": "Habit list", "empty": "No habits created yet." },
+    "item": { "public": "Public", "private": "Private", "checkIn": "Mark as done", "doneToday": "✅ Done today", "edit": "Edit", "delete": "Delete", "save": "Save", "cancel": "Cancel", "publicCheckbox": "Public habit", "deleteConfirm": "Delete this habit and all its history? This action cannot be undone." },
+    "goal": { "frequencyLabel": "Frequency", "frequencyDaily": "Every day", "frequencyWeekly": "A few times a week", "frequencyCustom": "Specific days", "timesPerWeekLabel": "How many times per week?", "timesPerWeek": "{{count}}x per week", "whichDaysLabel": "Which days?", "chooseAtLeastOneDay": "Choose at least one day of the week.", "customDays": "Specific days", "daily": "Every day" }
   }
 }
